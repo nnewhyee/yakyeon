@@ -50,7 +50,7 @@ type Tab = 'list' | 'graph';
 
 export default function Workspace({ order, fixed, state, onFix, onRemove, onResetFixed }: Props) {
   // 보던 탭과 그래프 강조 요청은 다시 계산해도 유지한다
-  const [tab, setTab] = useState<Tab>('list');
+  const [tab, setTab] = useState<Tab>('graph');
   const [focusReq, setFocusReq] = useState<FocusRequest | null>(null);
   const rec = state.status === 'done' ? state.rec : state.status === 'computing' ? state.prev : null;
   const computing = state.status === 'computing';
@@ -272,21 +272,6 @@ function RecView({
 
       <div className={s.tabs} role="tablist" aria-label="추천 처방 보기" ref={tabsRef} onKeyDown={onTabKey}>
         <button
-          ref={tabRefs.list}
-          type="button"
-          role="tab"
-          id="tab-list"
-          aria-controls="panel-list"
-          aria-selected={tab === 'list'}
-          tabIndex={tab === 'list' ? 0 : -1}
-          className={s.tab}
-          onClick={() => selectTab('list')}
-        >
-          <Icon name="list" size={18} />
-          <span className={s.tabLabel}>처방 목록</span>
-          <span className={s.tabCount}>{names.length}개 질환</span>
-        </button>
-        <button
           ref={tabRefs.graph}
           type="button"
           role="tab"
@@ -305,6 +290,21 @@ function RecView({
           <span className={inter.length ? `${s.tabCount} ${s[`tabCount_${inter[0].sev}`]}` : `${s.tabCount} ${s.tabCountOk}`}>
             {inter.length ? `${inter.length}건` : '충돌 없음'}
           </span>
+        </button>
+        <button
+          ref={tabRefs.list}
+          type="button"
+          role="tab"
+          id="tab-list"
+          aria-controls="panel-list"
+          aria-selected={tab === 'list'}
+          tabIndex={tab === 'list' ? 0 : -1}
+          className={s.tab}
+          onClick={() => selectTab('list')}
+        >
+          <Icon name="list" size={18} />
+          <span className={s.tabLabel}>처방 목록</span>
+          <span className={s.tabCount}>{names.length}개 질환</span>
         </button>
       </div>
 
