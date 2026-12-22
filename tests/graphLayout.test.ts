@@ -7,7 +7,7 @@ import { Rng } from '../src/solver/rng';
 const D = mockHospital.diseases;
 const countOverlapsFor = (L: ReturnType<typeof computeLayout>) => countOverlaps(L);
 
-/** 기본 처방(각 질환 첫 치료법) 기준 질환 쌍 충돌 가중치 */
+/** 랜덤 처방(각 질환 첫 치료법) 기준 질환 쌍 충돌 가중치 */
 function baselineWeights(order: number[]): number[][] {
   const { inst } = buildMockInstance(order);
   const base = firstCandidateSelection(inst);

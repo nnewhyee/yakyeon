@@ -102,7 +102,7 @@ export default function ConflictGraph({
     setFocus({ i: Math.min(focusRequest.i, focusRequest.j), j: Math.max(focusRequest.i, focusRequest.j) });
   }, [focusRequest?.nonce]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // 좌표(graphLayout.ts): 기본 처방(각 질환 첫 치료법) 기준으로 충돌이 큰 질환끼리 원 위에서 멀리 놓고,
+  // 좌표(graphLayout.ts): 랜덤 처방(각 질환 첫 치료법) 기준으로 충돌이 큰 질환끼리 원 위에서 멀리 놓고,
   // 후보가 많은 질환일수록 원호를 넓게 주며, 겹침이 없을 때까지 원을 키운다.
   // 보기(추천/기본/과정/직접)를 바꿔도 배치는 그대로라 비교하기 쉽다.
   const layout = useMemo(() => {
@@ -148,7 +148,7 @@ export default function ConflictGraph({
 
   const steps: Step[] = useMemo(() => {
     const list: Step[] = [
-      { title: '기본 처방', desc: '각 질환의 첫 번째 치료법을 그대로 고른 상태입니다.', selection: baseline },
+      { title: '랜덤 처방', desc: '각 질환의 첫 번째 치료법을 그대로 고른 상태입니다.', selection: baseline },
     ];
     for (const sn of run.snapshots ?? []) {
       list.push(
@@ -293,7 +293,7 @@ export default function ConflictGraph({
 
   const TABS: { m: Mode; label: string }[] = [
     { m: 'result', label: '추천 처방' },
-    { m: 'first', label: '기본 처방' },
+    { m: 'first', label: '랜덤 처방' },
     { m: 'replay', label: '계산 과정' },
   ];
   const viewLabel = mode === 'manual' ? '직접 조합' : TABS.find((x) => x.m === mode)!.label;

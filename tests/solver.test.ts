@@ -108,7 +108,7 @@ describe('목 데이터(7장 검증용 정답)', () => {
     const r = runCurrent(pm.inst, { seed: 0, ...WEB_DEFAULT_BLOCK, recordSnapshots: true });
     const base = evaluateByDrugs(firstCandidateSelection(pm.inst), pm.treatmentDrugs, pm.W);
     console.log(
-      `기본 10개: 조합 ${combinationCount(pm.inst)}, 기본 처방 ${base}, 최저 ${opt.best}(조합 ${opt.optimalCount}개), 알고리즘 ${r.objective}, 과정 ${[base, ...r.snapshots!.map((x) => x.objective)].join('→')}`,
+      `기본 10개: 조합 ${combinationCount(pm.inst)}, 랜덤 처방 ${base}, 최저 ${opt.best}(조합 ${opt.optimalCount}개), 알고리즘 ${r.objective}, 과정 ${[base, ...r.snapshots!.map((x) => x.objective)].join('→')}`,
     );
     expect(r.objective).toBe(opt.best);
     expect(evaluateByDrugs(r.selection, pm.treatmentDrugs, pm.W)).toBe(r.objective);

@@ -251,7 +251,7 @@ function RecView({
           )}
         </div>
         <div className={s.metric}>
-          <span className={s.metricLabel}>기본 처방 대비</span>
+          <span className={s.metricLabel}>랜덤 처방 대비</span>
           <span className={s.metricValue}>
             {reduction > 0 ? `−${fmt(reduction, 0)}` : '0'}
             <small>%</small>

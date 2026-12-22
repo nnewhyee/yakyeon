@@ -10,7 +10,7 @@ export interface Recommendation {
   mi: MockInstance;
   run: Extract<WorkerMessage, { type: 'done' }>;
   brute: Extract<WorkerMessage, { type: 'bruteDone' }>;
-  /** 각 질환의 첫 후보를 그대로 쓴 기본 처방의 충돌 점수 */
+  /** 각 질환의 첫 후보를 그대로 쓴 랜덤 처방의 충돌 점수 */
   baseline: number;
   /** 약물 쌍 단위 독립 검산 값 */
   verified: number;
